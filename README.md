@@ -1,147 +1,77 @@
-# InsightsAfrica — Satellite Intelligence Platform for Africa
+# InsightsAfrica
 
-[![Licence: MIT](https://img.shields.io/badge/Licence-MIT-lightgrey.svg)](https://opensource.org/licenses/MIT)
+[![Licence: MIT code](https://img.shields.io/badge/code-MIT-lightgrey.svg)](https://opensource.org/licenses/MIT)
 
-**Live platform:** [insightsafrica.org](https://insightsafrica.org)
+**Satellite observations for environmental monitoring in six African countries.**
 
-InsightsAfrica is an open-access satellite intelligence platform that monitors environmental risk across Africa. It delivers interactive, data-driven intelligence on **flood risk**, **illegal mining**, **crop health**, and **urban heat** — currently covering **Ghana** and **Nigeria**.
+For researchers, NGOs, government teams and insurers exploring environmental conditions. View rainfall, vegetation change, crop condition and urban surface heat at [insightsafrica.org](https://insightsafrica.org).
 
-The platform is built on freely available satellite data (Sentinel-2, CHIRPS, MODIS, Landsat 9) and is designed for governments, NGOs, researchers, insurers, and agribusinesses operating in West Africa.
+![Map of Africa with the six covered countries highlighted: Senegal, Cabo Verde, Côte d'Ivoire, Ghana, Nigeria and South Africa.](docs/img/coverage_map.svg)
 
----
+![Four Ghana module panels showing monthly rainfall, vegetation change at a monitored mining site, crop NDVI and urban land surface temperature.](docs/img/modules.png)
 
-## What It Does
+The panels above were captured on 1 December 2026. Each module has its own observation dates; the website shows these alongside the results.
 
-### FloodWatch
-Monthly rainfall accumulation maps derived from CHIRPS (Climate Hazards Group InfraRed Precipitation with Station data). Covers **24 months of historical data (2024–2025)** at district/state level.
+## Explore the platform
 
-- Ghana: all 16 regions, district boundaries
-- Nigeria: all 37 states + FCT, 775 LGAs
+| Country | Open its hub |
+|---|---|
+| Ghana | [Ghana hub](https://insightsafrica.org/ghana/hub.html) |
+| Nigeria | [Nigeria hub](https://insightsafrica.org/nigeria/hub.html) |
+| Senegal | [Senegal hub](https://insightsafrica.org/senegal/hub.html) |
+| Côte d'Ivoire | [Côte d'Ivoire hub](https://insightsafrica.org/ivorycoast/hub.html) |
+| Cabo Verde | [Cabo Verde hub](https://insightsafrica.org/capeverde/hub.html) |
+| South Africa | [South Africa hub](https://insightsafrica.org/southafrica/hub.html) |
 
-Use cases: flood risk underwriting, humanitarian pre-positioning, infrastructure site selection, NADMO/NEMA disaster preparedness.
+Coverage and observation dates vary by module and location.
 
-### MineWatch
-Satellite change detection for illegal and artisanal mining sites using Sentinel-2 multispectral imagery. Tracks vegetation loss (NDVI), water body changes (NDWI), and land surface change over time.
+| Module | What you can explore | How to interpret it |
+|---|---|---|
+| **FloodWatch** | Monthly CHIRPS rainfall, historical anomalies, SPI and ranks, with an archive beginning in January 1981 and 1991–2020 normals. | Rainfall provides context for wet and dry conditions. Flood extent and depth require additional evidence. |
+| **MineWatch** | Sentinel-2 vegetation and water indices, and changes around selected monitoring sites. | Changes can support investigation. Imagery alone does not establish their cause or a site's legal status. |
+| **CropWatch** | MODIS vegetation condition and its seasonal development. | NDVI is a vegetation indicator; interpretation depends on land cover and season. |
+| **HeatWatch** | Landsat-derived urban land surface temperature. | Surface temperature differs from air temperature and personal heat exposure. |
 
-- Ghana: 5 galamsey (illegal gold mining) sites across the Ashanti, Western, and Eastern regions
-- Nigeria: 10 sites — 5 artisanal mining sites (Jos Plateau, Zamfara) + 5 oil/gas impact sites (Niger Delta: Ogoniland, Warri, Imo Delta)
+### FloodWatch: rainfall through time
 
-Use cases: environmental compliance monitoring, ESG due diligence, regulatory enforcement, academic research.
+![Annual rainfall anomaly stripes for six countries, 1981–2025, using a shared brown-to-teal scale.](docs/img/rainfall_stripes.svg)
 
-### CropWatch
-Vegetation health monitoring using MODIS MOD13Q1 NDVI composites. Tracks crop stress indicators across major farming regions over time.
+Annual rainfall against each country's 1991–2020 mean, 1981–2025. Country means are cell-area weighted from CHIRPS v2.0; one colour scale for all rows.
 
-- Ghana: key farming regions, 24 months of composites
-- Nigeria: 46 MODIS composites (23 × 2024 + 23 × 2025)
+## How it works
 
-Use cases: agricultural insurance, food security early warning, commodity forecasting.
-
-### HeatWatch
-Urban heat mapping derived from Landsat 9 thermal band. Compares land surface temperature across city zones.
-
-- Ghana: Accra, Kumasi, Tamale (2024)
-- Nigeria: Lagos (×2 zones), Kano (×2 zones), Abuja (×2 zones) (2024)
-
-Use cases: urban planning, climate adaptation, public health risk mapping.
-
----
-
-## Coverage
-
-| Country | Modules | Admin Boundaries | Data Period |
-|---------|---------|-----------------|-------------|
-| Ghana | FloodWatch, MineWatch, CropWatch, HeatWatch | Regions + Districts | 2024–2025 |
-| Nigeria | FloodWatch, MineWatch, CropWatch, HeatWatch | 37 States + 775 LGAs | 2024–2025 |
-
----
-
-## Data Sources
-
-| Dataset | Provider | Resolution | Coverage |
-|---------|----------|-----------|---------|
-| CHIRPS v2.0 | UCSB Climate Hazards Center | 0.05° (~5km) | Monthly rainfall |
-| Sentinel-2 MSI | ESA Copernicus / CDSE | 10m | Mining change detection |
-| MODIS MOD13Q1 | NASA EOSDIS | 250m | Vegetation (NDVI) |
-| Landsat 9 OLI/TIRS | USGS / NASA Earthdata | 30m (thermal: 100m) | Urban heat |
-| Admin boundaries | GADM / NBS Nigeria / GSS Ghana | — | District/state/LGA polygons |
-
-All source data is open access under their respective provider terms.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Data processing | Python — `rasterio`, `geopandas`, `xarray`, `numpy`, `requests` |
-| Backend API | FastAPI (Python) |
-| Frontend | Leaflet.js, vanilla HTML/CSS/JS |
-| Hosting | Oracle Cloud Infrastructure ARM (free tier) |
-| Tunnel / CDN | Cloudflare Tunnel + Cloudflare proxy |
-| Auth | Supabase (email confirmation, JWT) |
-| SMTP | Brevo (transactional email) |
-
----
-
-## Platform Structure
-
-```
-insightsafrica.org/          Landing page
-insightsafrica.org/hub.html  Ghana Intelligence Hub
-insightsafrica.org/flood/    Ghana FloodWatch
-insightsafrica.org/mine/     Ghana MineWatch
-insightsafrica.org/crop/     Ghana CropWatch
-insightsafrica.org/heat/     Ghana HeatWatch
-
-insightsafrica.org/nigeria/hub.html  Nigeria Intelligence Hub
-insightsafrica.org/nigeria/flood/    Nigeria FloodWatch
-insightsafrica.org/nigeria/mine/     Nigeria MineWatch
-insightsafrica.org/nigeria/crop/     Nigeria CropWatch
-insightsafrica.org/nigeria/heat/     Nigeria HeatWatch
+```mermaid
+flowchart TD
+    C[CHIRPS rainfall] --> P[Python processing and refresh jobs]
+    S[Sentinel-2 imagery] --> P
+    M[MODIS vegetation] --> P
+    L[Landsat 9 thermal imagery] --> P
+    P --> A[Processed layers and historical archive]
+    A --> F[FastAPI]
+    F --> CF[Cloudflare Tunnel and CDN]
+    CF --> W[Interactive website]
+    CF --> API[Data API]
 ```
 
----
+Python handles raster processing and regional summaries. The website uses Leaflet and JavaScript; Supabase supports accounts and API keys.
 
-## Target Users
+## Data and access
 
-- **Governments & regulators** — NADMO, NEMA, EPA Ghana, state environmental agencies
-- **NGOs & humanitarian organisations** — flood early warning, food security monitoring
-- **Insurance & finance** — parametric crop/flood insurance underwriting
-- **Agribusinesses** — crop stress monitoring, yield forecasting inputs
-- **Researchers & academics** — open environmental data for West Africa
-- **ESG & compliance teams** — mining impact verification, supply chain due diligence
+| Source | Native resolution | Used for |
+|---|---|---|
+| [CHIRPS v2](https://www.chc.ucsb.edu/data/chirps) | 0.05 degrees | Monthly rainfall |
+| Sentinel-2 MSI | 10 m for the bands used here | Vegetation and water indices |
+| MODIS MOD13Q1 | 250 m | Vegetation composites |
+| Landsat 9 TIRS | 100 m thermal, distributed on a 30 m grid | Land surface temperature |
 
----
+Check the [live rainfall month index](https://insightsafrica.org/api/ghana/flood/anomaly) for current availability. API keys are available through the platform. Access controls and usage-limit enforcement are being reviewed.
 
-## Roadmap
+CHIRPS v2 production ends after the December 2026 release, according to the [Climate Hazards Center](https://www.chc.ucsb.edu/data/chirps). Migration to v3 is planned.
 
-- [x] Ghana — all four modules live (v0.1.0)
-- [x] Nigeria — all four modules live (v0.3.0)
-- [ ] HeatWatch 2025 data (Ghana + Nigeria)
-- [ ] FloodWatch time-lapse animation player
-- [ ] Alert subscriptions (email notifications for high-risk periods)
-- [ ] Additional country coverage (Kenya, Côte d'Ivoire planned)
-- [ ] API access tier for developers and researchers
+## Licence and contact
 
----
+The code is licensed under [MIT](https://opensource.org/licenses/MIT). Dataset and imagery terms apply separately. Credit CHIRPS to the Climate Hazards Center and follow each provider's attribution requirements.
 
-## Enquiries
+Administrative boundaries may include GADM data. Its [licence](https://gadm.org/license.html) restricts redistribution and commercial use; check those terms before reusing boundaries or deploying with them. The code licence grants no rights to third-party datasets.
 
-For research collaboration, data access, or partnership enquiries:
-**info@insightsafrica.org** | [insightsafrica.org](https://insightsafrica.org)
-
----
-
-## Licence
-
-The InsightsAfrica **codebase** is licensed under [MIT](https://opensource.org/licenses/MIT) — free to use, modify, and deploy, including commercially, with attribution.
-
-This covers the code only. Input datasets carry their own terms:
-- **CHIRPS v2.0** (Climate Hazards Center, UCSB/USGS): public domain / free use.
-- **GADM administrative boundaries** (gadm.org): free for academic and other non-commercial use; commercial use or redistribution requires a separate licence directly from the GADM project. Deploying this codebase commercially does not grant a right to use GADM data commercially — that permission must be obtained independently, or a commercially-licensed boundary source substituted.
-
-For questions: **info@insightsafrica.org**
-
----
-
-*Built on open satellite data for open environmental intelligence.*
+Research, data access and partnership enquiries: **info@insightsafrica.org**.
