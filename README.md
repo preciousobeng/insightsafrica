@@ -6,6 +6,8 @@
 
 For researchers, NGOs, government teams and insurers exploring environmental conditions. View rainfall, vegetation change, crop condition and urban surface heat at [insightsafrica.org](https://insightsafrica.org).
 
+![Map of Africa with the six covered countries highlighted: Senegal, Cabo Verde, Côte d'Ivoire, Ghana, Nigeria and South Africa.](docs/img/coverage_map.svg)
+
 ![Four Ghana module panels showing monthly rainfall, vegetation change at a monitored mining site, crop NDVI and urban land surface temperature.](docs/img/modules.png)
 
 The panels above were captured on 1 December 2026. Each module has its own observation dates; the website shows these alongside the results.

@@ -57,3 +57,7 @@ Writing audit: revised README prose has zero em dashes, zero disallowed en dashe
 Claude supplied the revised checks and rerun manifest in fa88474. Inspected the new script: effective masks and grids are compared month by month, duplicates rejected, and completeness required. The supplied manifest contains 540 SHA-256 entries per country, identical-mask flags, EPSG:4326 grid metadata and 45 annual anomalies. The chart is now included with its area-weighted caption. Regenerated the SVG locally from the supplied series; the raster computation itself was performed by Claude and was not independently repeated here. This supersedes the earlier chart hold.
 
 Corrected README encoding damage introduced in my preceding edit. Verified UTF-8 decoding, expected country names and date ranges, and absence of common encoding artefacts. Added the check to regeneration instructions. Both supplied Python scripts and the result manifest are included; adjusted the chart output path for running from this repository. Coverage hero and seasonal figure remain with Claude.
+
+## Closed, 1 December 2026
+
+Claude added the Natural Earth coverage map as the lead image (commit after 169a679). The seasonal-normal figure was dropped from this round by agreement; the README is complete without it.

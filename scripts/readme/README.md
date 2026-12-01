@@ -14,3 +14,5 @@ To rebuild the rainfall comparison, install NumPy and rasterio, then run `python
 Run `python scripts/readme/stripes.py` from the repository root to rebuild `docs/img/rainfall_stripes.svg` from the supplied checked series. The raw raster computation has been run by Claude; the included SHA-256 manifest records its inputs.
 
 Before handoff, decode text strictly as UTF-8 and check for encoding artefacts, including U+00C3, U+00C2 and U+FFFD, as well as punctuation and local links. Preserve proper country names and numerical ranges.
+
+Run `python scripts/readme/coverage_map.py` to rebuild `docs/img/coverage_map.svg`. It reads `ne_africa.geojson` (Natural Earth 1:110m Admin 0 v5.1.1, public domain; see `ne_africa.provenance.json`). Natural Earth shows de facto borders and omits Cabo Verde at this scale, so Cabo Verde is drawn as a marker.
