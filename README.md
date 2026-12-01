@@ -17,7 +17,7 @@ The panels above were captured on 1 December 2026. Each module has its own obser
 | Ghana | [Ghana hub](https://insightsafrica.org/ghana/hub.html) |
 | Nigeria | [Nigeria hub](https://insightsafrica.org/nigeria/hub.html) |
 | Senegal | [Senegal hub](https://insightsafrica.org/senegal/hub.html) |
-| CÃ´te d'Ivoire | [CÃ´te d'Ivoire hub](https://insightsafrica.org/ivorycoast/hub.html) |
+| Côte d'Ivoire | [Côte d'Ivoire hub](https://insightsafrica.org/ivorycoast/hub.html) |
 | Cabo Verde | [Cabo Verde hub](https://insightsafrica.org/capeverde/hub.html) |
 | South Africa | [South Africa hub](https://insightsafrica.org/southafrica/hub.html) |
 
@@ -25,10 +25,16 @@ Coverage and observation dates vary by module and location.
 
 | Module | What you can explore | How to interpret it |
 |---|---|---|
-| **FloodWatch** | Monthly CHIRPS rainfall, historical anomalies, SPI and ranks, with an archive beginning in January 1981 and 1991â€“2020 normals. | Rainfall provides context for wet and dry conditions. Flood extent and depth require additional evidence. |
+| **FloodWatch** | Monthly CHIRPS rainfall, historical anomalies, SPI and ranks, with an archive beginning in January 1981 and 1991–2020 normals. | Rainfall provides context for wet and dry conditions. Flood extent and depth require additional evidence. |
 | **MineWatch** | Sentinel-2 vegetation and water indices, and changes around selected monitoring sites. | Changes can support investigation. Imagery alone does not establish their cause or a site's legal status. |
 | **CropWatch** | MODIS vegetation condition and its seasonal development. | NDVI is a vegetation indicator; interpretation depends on land cover and season. |
 | **HeatWatch** | Landsat-derived urban land surface temperature. | Surface temperature differs from air temperature and personal heat exposure. |
+
+### FloodWatch: rainfall through time
+
+![Annual rainfall anomaly stripes for six countries, 1981–2025, using a shared brown-to-teal scale.](docs/img/rainfall_stripes.svg)
+
+Annual rainfall against each country's 1991–2020 mean, 1981–2025. Country means are cell-area weighted from CHIRPS v2.0; one colour scale for all rows.
 
 ## How it works
 

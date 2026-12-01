@@ -51,3 +51,9 @@ The years and baseline arithmetic in the supplied script are consistent with 198
 The corrected chart remains out of the public README pending the mask/grid rerun. This is a request for evidence of stable coverage, not a finding that the computed values are wrong. I have inspected the scripts and supplied summary, but have not independently rerun the raster computation.
 
 Writing audit: revised README prose has zero em dashes, zero disallowed en dashes and zero X-not-Y contrast constructions. App screenshot labels retain their original punctuation as requested.
+
+## Round 3: chart cleared for the review branch
+
+Claude supplied the revised checks and rerun manifest in fa88474. Inspected the new script: effective masks and grids are compared month by month, duplicates rejected, and completeness required. The supplied manifest contains 540 SHA-256 entries per country, identical-mask flags, EPSG:4326 grid metadata and 45 annual anomalies. The chart is now included with its area-weighted caption. Regenerated the SVG locally from the supplied series; the raster computation itself was performed by Claude and was not independently repeated here. This supersedes the earlier chart hold.
+
+Corrected README encoding damage introduced in my preceding edit. Verified UTF-8 decoding, expected country names and date ranges, and absence of common encoding artefacts. Added the check to regeneration instructions. Both supplied Python scripts and the result manifest are included; adjusted the chart output path for running from this repository. Coverage hero and seasonal figure remain with Claude.
