@@ -4,11 +4,11 @@
 
 **Satellite observations for environmental monitoring in six African countries.**
 
-Explore rainfall, vegetation change, crop condition and urban surface heat at [insightsafrica.org](https://insightsafrica.org).
+For researchers, NGOs, government teams and insurers exploring environmental conditions. View rainfall, vegetation change, crop condition and urban surface heat at [insightsafrica.org](https://insightsafrica.org).
 
 ![Four Ghana module panels showing monthly rainfall, vegetation change at a monitored mining site, crop NDVI and urban land surface temperature.](docs/img/modules.png)
 
-The panels above were captured on 1 December 2026, with display punctuation normalized. Each module has its own observation dates; the website shows these alongside the results.
+The panels above were captured on 1 December 2026. Each module has its own observation dates; the website shows these alongside the results.
 
 ## Explore the platform
 
@@ -17,7 +17,7 @@ The panels above were captured on 1 December 2026, with display punctuation norm
 | Ghana | [Ghana hub](https://insightsafrica.org/ghana/hub.html) |
 | Nigeria | [Nigeria hub](https://insightsafrica.org/nigeria/hub.html) |
 | Senegal | [Senegal hub](https://insightsafrica.org/senegal/hub.html) |
-| Côte d'Ivoire | [Côte d'Ivoire hub](https://insightsafrica.org/ivorycoast/hub.html) |
+| CÃ´te d'Ivoire | [CÃ´te d'Ivoire hub](https://insightsafrica.org/ivorycoast/hub.html) |
 | Cabo Verde | [Cabo Verde hub](https://insightsafrica.org/capeverde/hub.html) |
 | South Africa | [South Africa hub](https://insightsafrica.org/southafrica/hub.html) |
 
@@ -25,7 +25,7 @@ Coverage and observation dates vary by module and location.
 
 | Module | What you can explore | How to interpret it |
 |---|---|---|
-| **FloodWatch** | Monthly CHIRPS rainfall, historical anomalies, SPI and ranks, with an archive beginning in January 1981 and 1991–2020 normals. | Rainfall provides context for wet and dry conditions. Flood extent and depth require additional evidence. |
+| **FloodWatch** | Monthly CHIRPS rainfall, historical anomalies, SPI and ranks, with an archive beginning in January 1981 and 1991â€“2020 normals. | Rainfall provides context for wet and dry conditions. Flood extent and depth require additional evidence. |
 | **MineWatch** | Sentinel-2 vegetation and water indices, and changes around selected monitoring sites. | Changes can support investigation. Imagery alone does not establish their cause or a site's legal status. |
 | **CropWatch** | MODIS vegetation condition and its seasonal development. | NDVI is a vegetation indicator; interpretation depends on land cover and season. |
 | **HeatWatch** | Landsat-derived urban land surface temperature. | Surface temperature differs from air temperature and personal heat exposure. |
@@ -56,21 +56,9 @@ Python handles raster processing and regional summaries. The website uses Leafle
 | MODIS MOD13Q1 | 250 m | Vegetation composites |
 | Landsat 9 TIRS | 100 m thermal, distributed on a 30 m grid | Land surface temperature |
 
-The latest Ghana rainfall month observed during this README review was October 2026. Check the [live rainfall month index](https://insightsafrica.org/api/ghana/flood/anomaly) for current availability. Register through the platform for an API key; the free tier allows 500 requests per day. Historical download access depends on authentication and endpoint limits.
+Check the [live rainfall month index](https://insightsafrica.org/api/ghana/flood/anomaly) for current availability. API keys are available through the platform. Access controls and usage-limit enforcement are being reviewed.
 
 CHIRPS v2 production ends after the December 2026 release, according to the [Climate Hazards Center](https://www.chc.ucsb.edu/data/chirps). Migration to v3 is planned.
-
-## Reproduce the README visuals
-
-The panel gallery deliberately excludes map geometry. Its capture script and review notes are in [scripts/readme](scripts/readme/) and [docs/README_VISUALS_REVIEW.md](docs/README_VISUALS_REVIEW.md).
-
-With Node.js, Playwright and Google Chrome installed, run from the repository root:
-
-```sh
-node scripts/readme/capture.cjs
-```
-
-Install Playwright in your development environment first. Set `README_BROWSER=msedge` to use Microsoft Edge instead. The script visits public pages without signing in and writes the gallery plus capture metadata to `docs/img/`.
 
 ## Licence and contact
 

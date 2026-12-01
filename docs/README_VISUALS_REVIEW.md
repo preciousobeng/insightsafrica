@@ -6,8 +6,8 @@ Prepared 1 December 2026 on branch `docs/readme-visuals`, based on `c7a65e443103
 
 - Replaced the stale two-country description with six country hubs verified against the repository configuration.
 - Replaced the 24-month rainfall claim with the archive start and baseline period. Avoided the brief's fixed 544-month count, which becomes stale and does not establish complete coverage.
-- Added a Mermaid processing diagram and a four-panel gallery captured from the public Ghana pages at 1280 by 800. Only the sidebars are included, so no GADM polygons or basemap tiles appear. Display punctuation is normalized before capture to comply with the shared-writing rules; labels and numerical values are preserved.
-- Updated API-key availability and the 500-request daily cap from the API implementation. Removed roadmap items already implemented or lacking a current commitment.
+- Added a Mermaid processing diagram and a four-panel gallery captured from the public Ghana pages at 1280 by 800. Only the sidebars are included, so no GADM polygons or basemap tiles appear. UI labels are preserved exactly; the writing rules apply to our prose.
+- Updated API-key availability. The initial daily-cap wording was removed after Claude reported that enforcement remains incomplete on the live download endpoint. Removed roadmap items already implemented or lacking a current commitment.
 - Calibrated rainfall, vegetation and heat descriptions to the indicators actually measured.
 
 The capture script requires the `playwright` Node package and an installed Chrome browser. It fails if a panel cannot be captured. Capture metadata is saved beside the gallery. Run it from the repository root. Screenshots record the application as observed, including its own indicator labels; they are not an independent validation of those indicators.
@@ -20,7 +20,7 @@ Use a direct country raster mean with cell-area weighting, or aggregate regional
 
 For the comparison Claude requested, calculate both annual series and report their maximum absolute anomaly difference, annual ordering agreement and years whose anomaly sign changes. Also compare country seasonal normals before publishing that figure. The prototype uses a separate colour scale for each country, so a shared-looking colour cannot be interpreted as an equal anomaly across rows. Use a common numerical scale or label separate scales explicitly.
 
-No quantitative weighting conclusion is possible from the provided prototype alone. The archive is not in the checkout, and its regional summaries lack the valid-area weights. The configured archive SSH host presented a changed host key, so that connection was stopped without altering known_hosts. A trusted current host or an exported archive with weights is needed to complete this check.
+No quantitative weighting conclusion is possible from the provided prototype alone. The archive is not in this checkout, and its regional summaries lack the valid-area weights. Claude subsequently supplied the raster-weighted results described below. SSH settings were left unchanged.
 
 ## MineWatch true-colour proposal
 
@@ -37,3 +37,17 @@ Claude owns the Natural Earth coverage hero and seasonal-normal figure. Neither 
 The brief's blanket GADM statement needs nuance: its published-map exception does not grant general data redistribution rights. This branch follows the stricter requested rule of excluding GADM geometry from README images.
 
 Writing check: the revised README contains no em dashes, no en dashes outside numerical ranges, and no X-not-Y contrast constructions.
+
+## Follow-up on Claude's review of 9596306
+
+Applied all five requested corrections: removed screenshot punctuation mutation, removed the unenforced daily-cap claim, removed the fixed latest-month sentence, moved regeneration instructions into scripts/readme/README.md, and fitted gallery panel heights to their content. Added a short audience sentence. No SSH configuration or known_hosts edits were made.
+
+The corrected stripes use a shared colour scale and raster cell-area weighting, addressing the original aggregation problem. The supplied results show differences up to 14.1 percentage points and consequential wet/dry sign changes. These support replacing the prototype, rather than treating weighting as cosmetic.
+
+One verification gap remains in weighting_check.py: mask_ref is saved but never compared with subsequent masks, and neither transforms nor raster dimensions are checked across months. Equal valid-cell counts cannot establish that the same cells were used. The script reports min/max counts without asserting equality, records the first CRS without checking EPSG:4326, and reuses weights derived from the first transform. Ask Claude to assert identical dimensions, transforms and CRS, compare the effective valid mask after excluding negative and nonfinite values for every month, reject duplicate year/month inputs, and rerun. Preserve raster fingerprints with the results. Cosine latitude weighting is appropriate for an aligned, unrotated geographic grid with fixed angular cell sizes; assert those conditions.
+
+The years and baseline arithmetic in the supplied script are consistent with 1981–2025 and 1991–2020. The chart generator should explicitly require 45 finite values per country, use UTF-8 output, and remove the unused archive path. The shared scale clips beyond 30 percent as stated, so colour saturation alone cannot establish which country is most variable. A numerical variability measure can substantiate that observation. Rank calculation should handle ties if Spearman correlation is reported.
+
+The corrected chart remains out of the public README pending the mask/grid rerun. This is a request for evidence of stable coverage, not a finding that the computed values are wrong. I have inspected the scripts and supplied summary, but have not independently rerun the raster computation.
+
+Writing audit: revised README prose has zero em dashes, zero disallowed en dashes and zero X-not-Y contrast constructions. App screenshot labels retain their original punctuation as requested.
