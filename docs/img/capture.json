@@ -1,0 +1,22 @@
+{
+  "captured": "2026-12-01T10:05:50.062Z",
+  "viewport": "1280x800",
+  "panels": [
+    {
+      "name": "FloodWatch",
+      "url": "https://insightsafrica.org/ghana/flood/"
+    },
+    {
+      "name": "MineWatch",
+      "url": "https://insightsafrica.org/ghana/mine/"
+    },
+    {
+      "name": "CropWatch",
+      "url": "https://insightsafrica.org/ghana/crop/"
+    },
+    {
+      "name": "HeatWatch",
+      "url": "https://insightsafrica.org/ghana/heat/"
+    }
+  ]
+}
