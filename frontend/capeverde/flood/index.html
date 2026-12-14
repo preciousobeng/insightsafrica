@@ -496,8 +496,7 @@
   <script>
     const map = L.map('map', { center: [16.0, -24.0], zoom: 8 });
     L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      attribution: '© Esri © OpenStreetMap contributors',
-      subdomains: 'abcd', maxZoom: 20,
+      attribution: '© Esri © OpenStreetMap contributors', maxNativeZoom: 16, maxZoom: 20,
     }).addTo(map);
 
     let currentOverlay = null;
