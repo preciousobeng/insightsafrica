@@ -694,9 +694,9 @@
     // -- Heat chart --
     let heatChart = null;
     const CITY_COLOURS = {
-      lagos: { bar: 'rgba(239,68,68,0.75)',   border: 'rgba(239,68,68,1)'   },
-      kano:  { bar: 'rgba(249,115,22,0.75)',  border: 'rgba(249,115,22,1)'  },
-      abuja: { bar: 'rgba(245,158,11,0.75)',  border: 'rgba(245,158,11,1)'  },
+      dakar: { bar: 'rgba(239,68,68,0.75)',   border: 'rgba(239,68,68,1)'   },
+      saint_louis: { bar: 'rgba(249,115,22,0.75)',  border: 'rgba(249,115,22,1)'  },
+      touba: { bar: 'rgba(245,158,11,0.75)',  border: 'rgba(245,158,11,1)'  },
     };
 
     function buildHeatChart(allLayers) {
@@ -714,8 +714,8 @@
 
       const lstData = scenes.map(l => l.stats ? l.stats.mean_lst_c      : null);
       const uhiData = scenes.map(l => l.stats ? l.stats.uhi_intensity_c : null);
-      const barBg   = scenes.map(l => (CITY_COLOURS[l.city_id] || CITY_COLOURS.lagos).bar);
-      const barBd   = scenes.map(l => (CITY_COLOURS[l.city_id] || CITY_COLOURS.lagos).border);
+      const barBg   = scenes.map(l => (CITY_COLOURS[l.city_id] || CITY_COLOURS.dakar).bar);
+      const barBd   = scenes.map(l => (CITY_COLOURS[l.city_id] || CITY_COLOURS.dakar).border);
 
       const ctx = document.getElementById('heat-chart').getContext('2d');
       if (heatChart) heatChart.destroy();
@@ -925,7 +925,7 @@
         // Warm the browser cache so the flicker-free swap has tiles ready.
         layers.forEach(l => { if (l.png) { const i = new Image(); i.src = '/sn-tiles/' + l.png; } });
         renderCityList(true);
-        displayCity('lagos');
+        displayCity('dakar');
         buildHeatChart(layers);
 
         // Initialise city tour player -- sorted by date ascending
@@ -938,7 +938,7 @@
       } catch (_) {
         // No data yet -- show placeholder city markers
         renderCityList(false);
-        displayCity('lagos');
+        displayCity('dakar');
 
         const container = document.getElementById('city-list');
         const note = document.createElement('p');
