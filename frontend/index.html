@@ -1129,7 +1129,7 @@
       try { data = await res.json(); } catch (e) { data = null; }
       if (res.ok && data && data.ok) {
         fb.className = 'cform-msg ok';
-        fb.textContent = "Message sent \u2014 we'll be in touch shortly.";
+        fb.textContent = "Message sent. We'll be in touch shortly.";
         document.getElementById('contact-form').reset();
       } else {
         fb.className = 'cform-msg err';

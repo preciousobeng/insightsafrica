@@ -762,7 +762,7 @@
           document.getElementById('layer-list').textContent = '';
           const p = document.createElement('p');
           p.className = 'sidebar-message';
-          p.textContent = 'No layers yet \u2014 run fetch_modis_ndvi.py to download NDVI data.';
+          p.textContent = 'No NDVI layers available yet.';
           document.getElementById('layer-list').appendChild(p);
           setStatus('Pending data');
           return;

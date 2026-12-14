@@ -654,7 +654,7 @@
 
         const regionSpan = document.createElement('span');
         regionSpan.className = 'city-region';
-        regionSpan.textContent = def.region + (latest ? ' \u2014 ' + latest.date : '');
+        regionSpan.textContent = def.region + (latest ? ', ' + latest.date : '');
         btn.appendChild(regionSpan);
 
         btn.addEventListener('click', () => displayCity(def.id));
@@ -664,7 +664,7 @@
         const hasCity = !!(latest && latest.stats);
         const tip = hasCity
           ? [
-              def.name + ' \u2014 ' + def.region,
+              def.name + ', ' + def.region,
               '',
               'Mean LST: ' + formatTemp(latest.stats.mean_lst_c),
               'Peak LST: ' + formatTemp(latest.stats.max_lst_c),
@@ -762,7 +762,7 @@
               borderColor: '#212836', borderWidth: 1,
               titleColor: '#ef4444', bodyColor: '#94a3b8', padding: 9,
               callbacks: {
-                title: (items) => scenes[items[0].dataIndex].city_name + ' \u2014 ' + scenes[items[0].dataIndex].date,
+                title: (items) => scenes[items[0].dataIndex].city_name + ', ' + scenes[items[0].dataIndex].date,
                 label: (item) => {
                   const s = scenes[item.dataIndex].stats || {};
                   if (item.datasetIndex === 0) return [
@@ -822,7 +822,7 @@
         b.classList.toggle('active', b.dataset.cityId === scene.city_id);
       });
       const badge = document.getElementById('map-date-badge');
-      badge.textContent = scene.city_name + ' \u2014 ' + scene.date;
+      badge.textContent = scene.city_name + ', ' + scene.date;
       badge.style.display = 'block';
     }
 
@@ -846,7 +846,7 @@
       const total = playerScenes.length;
       const cur   = total ? heatPlayerIdx + 1 : 0;
       const scene = playerScenes[heatPlayerIdx];
-      const label = scene ? scene.city_name + ' \u2014 ' + scene.date : '---';
+      const label = scene ? scene.city_name + ', ' + scene.date : '---';
       document.getElementById('heat-player-frame').textContent   = label;
       document.getElementById('heat-player-counter').textContent = cur + ' / ' + total;
       const pct = total > 1 ? (heatPlayerIdx / (total - 1)) * 100 : 0;
@@ -938,7 +938,7 @@
         const note = document.createElement('p');
         note.className = 'sidebar-message';
         note.style.marginTop = '0.5rem';
-        note.textContent = 'No data yet \u2014 run fetch_landsat.py --country nigeria to download imagery.';
+        note.textContent = 'No imagery available yet.';
         container.appendChild(note);
 
         setStatus('Pending data', false);
