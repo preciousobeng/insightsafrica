@@ -433,16 +433,16 @@ function buildRisk(flood, crop, heat, mine, human) {
   if (flood) {
     const peak = Math.round(flood.rainfall_mm?.mean ?? 0);
     if (peak > 180) { factors.push(`Peak monthly rainfall of ${peak}mm indicates elevated flood risk.`); score += 2; tags.push('flood'); }
-    else if (peak > 100) { factors.push(`Monthly rainfall peaks at ${peak}mm, a moderate flood exposure.`); score += 1; tags.push('flood'); }
+    else if (peak > 100) { factors.push(`Monthly rainfall peaks at ${peak}mm, enough to rate flood exposure as moderate.`); score += 1; tags.push('flood'); }
   }
   if (crop) {
     const stress = Math.round(crop.stress_score?.severe_stress ?? 0);
-    if (stress > 20) { factors.push(`${stress}% of agricultural land under severe crop stress, a food security risk.`); score += 2; tags.push('crop'); }
-    else if (stress > 10) { factors.push(`${stress}% severe crop stress recorded. Monitor food production zones.`); score += 1; tags.push('crop'); }
+    if (stress > 20) { factors.push(`${stress}% of agricultural land is under severe crop stress, a potential food security concern.`); score += 2; tags.push('crop'); }
+    else if (stress > 10) { factors.push(`${stress}% of agricultural land shows severe crop stress. Food production zones are worth monitoring.`); score += 1; tags.push('crop'); }
   }
   if (heat) {
     const uhi = heat.stats?.uhi_intensity_c ?? 0;
-    if (uhi > 4) { factors.push(`Urban heat island intensity of +${uhi.toFixed(1)}°C in ${CFG.mainCity.charAt(0).toUpperCase()+CFG.mainCity.slice(1)}, raising heat stress for urban populations.`); score += 2; tags.push('heat'); }
+    if (uhi > 4) { factors.push(`Urban heat island intensity of +${uhi.toFixed(1)}°C in ${CFG.mainCity.charAt(0).toUpperCase()+CFG.mainCity.slice(1)} (surface temperature compared with the rural fringe).`); score += 2; tags.push('heat'); }
     else if (uhi > 2) { factors.push(`UHI intensity of +${uhi.toFixed(1)}°C detected in the main city.`); score += 1; tags.push('heat'); }
   }
   if (mine) {
@@ -484,7 +484,9 @@ function renderHero(flood, human) {
   const peak = flood ? `${Math.round(flood.rainfall_mm?.mean ?? 0)}mm peak monthly rainfall` : 'flood data available';
   const le   = human?.indicators?.life_expectancy?.current;
   const leStr = le ? `a life expectancy of ${le.value} years (${le.year})` : '';
-  el.textContent = `Cross-satellite and socioeconomic intelligence for Ghana: ${peak} recorded, ${leStr ? leStr + ', and ' : ''}drawing on CHIRPS, MODIS, Landsat, Sentinel-2, and World Bank data streams.`;
+  const figures = [flood ? peak : '', leStr].filter(Boolean);
+  el.textContent = `Cross-satellite and socioeconomic intelligence for Ghana, drawing on CHIRPS, MODIS, Landsat, Sentinel-2 and World Bank data.`
+    + (figures.length ? ` Headline figures: ${figures.join(' and ')}.` : '');
 }
 
 /* ── Radar chart ── */
