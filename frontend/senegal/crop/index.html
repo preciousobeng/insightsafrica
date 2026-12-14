@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CropWatch Senegal — InsightsAfrica</title>
+  <title>CropWatch Senegal | InsightsAfrica</title>
   <script>(function(){var t=localStorage.getItem('ia-theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
@@ -325,7 +328,7 @@
 
       <!-- NDVI Trend chart -->
       <div class="sidebar-section" id="ndvi-chart-section" style="display:none;">
-        <div class="section-label">Mean NDVI &mdash; Year on Year</div>
+        <div class="section-label">Mean NDVI: Year on Year</div>
         <div style="position:relative; height:200px; width:100%;">
           <canvas id="ndvi-chart"></canvas>
         </div>
@@ -374,7 +377,7 @@
       <div class="sidebar-section">
         <div class="section-label">About</div>
         <div class="info-box">
-          MODIS MOD13Q1 &mdash; 250m NDVI 16-day composites. Red = stressed/bare
+          MODIS MOD13Q1: 250m NDVI 16-day composites. Red = stressed/bare
           land, green = healthy vegetation. Covers Senegal's main farming regions:
           Kano Plains, Middle Belt (Benue), Sokoto Basin, Anambra/Cross River,
           Niger River Valley.
@@ -392,7 +395,7 @@
             <label>To</label>
             <input type="month" id="dl-to" value="2025-12" min="2024-01" max="2025-12">
           </div>
-          <button class="dl-btn" onclick="dlCsv('/api/senegal/crop/download/csv', 'insightsafrica_senegal_crop_ndvi.csv')">CSV — NDVI Composites</button>
+          <button class="dl-btn" onclick="dlCsv('/api/senegal/crop/download/csv', 'insightsafrica_senegal_crop_ndvi.csv')">CSV: NDVI Composites</button>
         </div>
       </div>
 

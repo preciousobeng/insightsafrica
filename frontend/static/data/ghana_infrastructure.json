@@ -106,7 +106,7 @@
     "Korle-Klottey|GreaterAccra": {
       "drainage_rating": "Poor",
       "ift_pct": 12,
-      "notes": "Sits on the Korle Lagoon — the primary receiving body for Accra's central drainage system. Lagoon heavily silted and encroached. Among the most flood-vulnerable districts in Ghana. Any significant rainfall anomaly results in lagoon overflow."
+      "notes": "Sits on the Korle Lagoon, the primary receiving body for Accra's central drainage system. Lagoon heavily silted and encroached. Among the most flood-vulnerable districts in Ghana. Any significant rainfall anomaly results in lagoon overflow."
     },
     "Kpone-Katamanso|GreaterAccra": {
       "drainage_rating": "Moderate",
@@ -206,7 +206,7 @@
     "Bawku|UpperEast": {
       "drainage_rating": "None",
       "ift_pct": 10,
-      "notes": "Rural-urban frontier town. Minimal formal drainage. Flooding common in August-September. Close to Burkina Faso border — transboundary Volta catchment discharge adds risk."
+      "notes": "Rural-urban frontier town. Minimal formal drainage. Flooding common in August-September. Close to Burkina Faso border, where transboundary Volta catchment discharge adds risk."
     },
     "WaMunicipal|UpperWest": {
       "drainage_rating": "Poor",

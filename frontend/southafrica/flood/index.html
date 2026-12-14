@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FloodWatch — InsightsAfrica South Africa</title>
+  <title>FloodWatch | InsightsAfrica South Africa</title>
   <script>(function(){var t=localStorage.getItem('ia-theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
 
   <!-- Leaflet CSS -->
@@ -511,7 +514,7 @@
       <div class="sidebar-section" id="chart-section" style="display:none;">
         <div class="section-label">Year-on-Year Rainfall</div>
         <div id="chart-subtitle" style="font-size:0.68rem; color:#475569; margin-bottom:0.6rem;">
-          South Africa national mean — hover a boundary
+          South Africa national mean (hover a boundary)
         </div>
         <div style="position:relative; height:200px; width:100%;">
           <canvas id="rainfall-chart"></canvas>
@@ -616,10 +619,10 @@
           <a class="dl-btn" href="/api/southafrica/flood/archive/download/csv?level=districts" download>Full archive CSV (1981&ndash;present)</a>
           <a class="dl-btn" href="/docs" target="_blank" rel="noopener">API docs (JSON, full archive)</a>
           </div>
-          <button class="dl-btn" onclick="dlCsv('/api/southafrica/flood/download/csv?level=provinces', 'insightsafrica_southafrica_flood_provinces.csv')">CSV — States</button>
-          <button class="dl-btn" onclick="dlCsv('/api/southafrica/flood/download/csv?level=districts', 'insightsafrica_southafrica_flood_districts.csv')">CSV — LGAs</button>
-          <a class="dl-btn" href="/api/southafrica/flood/download/states.geojson" download>GeoJSON — State boundaries</a>
-          <a class="dl-btn" href="/api/southafrica/flood/download/lgas.geojson" download>GeoJSON — LGA boundaries</a>
+          <button class="dl-btn" onclick="dlCsv('/api/southafrica/flood/download/csv?level=provinces', 'insightsafrica_southafrica_flood_provinces.csv')">CSV: States</button>
+          <button class="dl-btn" onclick="dlCsv('/api/southafrica/flood/download/csv?level=districts', 'insightsafrica_southafrica_flood_districts.csv')">CSV: LGAs</button>
+          <a class="dl-btn" href="/api/southafrica/flood/download/states.geojson" download>GeoJSON: State boundaries</a>
+          <a class="dl-btn" href="/api/southafrica/flood/download/lgas.geojson" download>GeoJSON: LGA boundaries</a>
         </div>
       </div>
 
@@ -1130,8 +1133,8 @@
       });
       const sub = document.getElementById('chart-subtitle');
       sub.textContent = areaOpts
-        ? areaOpts.label + ' — move away to reset'
-        : "South Africa national mean — hover a boundary";
+        ? areaOpts.label + ' (move away to reset)'
+        : "South Africa national mean (hover a boundary)";
       rainfallChart.update('none');
     }
 

@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HeatWatch — InsightsAfrica Côte d'Ivoire</title>
+  <title>HeatWatch | InsightsAfrica Côte d'Ivoire</title>
   <script>(function(){var t=localStorage.getItem('ia-theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
@@ -407,7 +410,7 @@
 
       <div class="sidebar-section" style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:6px;padding:0.6rem 0.75rem;margin-top:0.5rem;">
         <p style="font-size:0.7rem;color:#94a3b8;margin:0;line-height:1.5;">
-          <strong style="color:#f59e0b;">Land Surface Temperature (LST)</strong> — measures the heat of ground surfaces (roads, rooftops, vegetation), not air temperature. LST values are significantly higher than ambient air temperature, especially in urban areas.
+          <strong style="color:#f59e0b;">Land Surface Temperature (LST)</strong> measures the heat of ground surfaces (roads, rooftops, vegetation), not air temperature. LST values are significantly higher than ambient air temperature, especially in urban areas.
         </p>
       </div>
 
@@ -467,23 +470,23 @@
         <div style="margin-top:0.75rem">
           <div class="legend-row">
             <div class="legend-swatch" style="background:#313695"></div>
-            <span class="legend-text">Below 20&deg;C &mdash; Cool (rural fringe)</span>
+            <span class="legend-text">Below 20&deg;C: Cool (rural fringe)</span>
           </div>
           <div class="legend-row">
             <div class="legend-swatch" style="background:#74add1"></div>
-            <span class="legend-text">20&ndash;28&deg;C &mdash; Moderate</span>
+            <span class="legend-text">20&ndash;28&deg;C: Moderate</span>
           </div>
           <div class="legend-row">
             <div class="legend-swatch" style="background:#fee090"></div>
-            <span class="legend-text">28&ndash;34&deg;C &mdash; Warm</span>
+            <span class="legend-text">28&ndash;34&deg;C: Warm</span>
           </div>
           <div class="legend-row">
             <div class="legend-swatch" style="background:#f46d43"></div>
-            <span class="legend-text">34&ndash;38&deg;C &mdash; Hot</span>
+            <span class="legend-text">34&ndash;38&deg;C: Hot</span>
           </div>
           <div class="legend-row">
             <div class="legend-swatch" style="background:#a50026"></div>
-            <span class="legend-text">Above 38&deg;C &mdash; Extreme heat</span>
+            <span class="legend-text">Above 38&deg;C: Extreme heat</span>
           </div>
         </div>
       </div>
@@ -494,7 +497,7 @@
         <div class="info-box">
           Land Surface Temperature (LST) derived from Landsat 9 TIRS Band 10
           (thermal infrared, 100m). Darker red indicates urban heat island
-          effect &mdash; city surfaces retaining more heat than surrounding
+          effect, with city surfaces retaining more heat than surrounding
           vegetation and rural land. Key metric: UHI intensity = urban mean
           minus rural fringe mean.
         </div>
@@ -510,7 +513,7 @@
             <label>To</label>
             <input type="month" id="dl-to" value="2025-12" min="2024-01" max="2025-12">
           </div>
-          <button class="dl-btn" onclick="dlCsv('/api/ivorycoast/heat/download/csv', 'insightsafrica_ivorycoast_heat.csv')">CSV — LST Scenes</button>
+          <button class="dl-btn" onclick="dlCsv('/api/ivorycoast/heat/download/csv', 'insightsafrica_ivorycoast_heat.csv')">CSV: LST Scenes</button>
         </div>
       </div>
 

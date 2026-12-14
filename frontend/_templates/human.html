@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HumanWatch — InsightsAfrica Nigeria</title>
+  <title>HumanWatch | InsightsAfrica Nigeria</title>
   <script>(function(){var t=localStorage.getItem('ia-theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
   <style>
@@ -207,8 +210,8 @@
 
 <div class="page-hero">
   <div class="page-pill">🇳🇬 Nigeria · Human Development</div>
-  <h1 class="page-title">HumanWatch — <span>Nigeria</span></h1>
-  <p class="page-desc">Key human development indicators for Nigeria — child mortality, poverty, health, education, and life expectancy — sourced from the World Bank Open Data API.</p>
+  <h1 class="page-title">HumanWatch <span>Nigeria</span></h1>
+  <p class="page-desc">Key human development indicators for Nigeria (child mortality, poverty, health, education, and life expectancy), sourced from the World Bank Open Data API.</p>
 </div>
 
 <main class="content">
@@ -223,7 +226,7 @@
   </div>
 
   <div class="attribution">
-    <strong>Data source:</strong> World Bank Open Data API (api.worldbank.org) — free, publicly available.
+    <strong>Data source:</strong> World Bank Open Data API (api.worldbank.org), free and publicly available.
     Indicators sourced from UNICEF, WHO, UNESCO, and national statistical offices via World Bank data pipelines.
     Data currency varies by indicator (2021–2024). Processed and presented by InsightsAfrica.
   </div>
@@ -258,7 +261,7 @@ function toggleTheme() {
 }
 
 function trendArrow(trend, higherIsBetter) {
-  if (!trend || trend.length < 2) return { dir: 'flat', text: '— no trend data' };
+  if (!trend || trend.length < 2) return { dir: 'flat', text: 'no trend data' };
   const first = trend[0].value;
   const last  = trend[trend.length - 1].value;
   const delta = ((last - first) / Math.abs(first) * 100).toFixed(1);
