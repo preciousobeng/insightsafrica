@@ -729,7 +729,7 @@ _ATTRIBUTION = {
         "#\n"
     ),
     "crop": (
-        "# Source: MODIS MOD13Q1 v6.1 — 16-day 250m Vegetation Indices\n"
+        "# Source: MODIS MOD13Q1 v6.1, 16-day 250m Vegetation Indices\n"
         "# Provider: NASA EOSDIS Land Processes DAAC, USGS EROS Center\n"
         "# Reference: Didan, K. (2021). https://doi.org/10.5067/MODIS/MOD13Q1.061\n"
         "# Processed and distributed by InsightsAfrica (insightsafrica.org)\n"
@@ -744,7 +744,7 @@ _ATTRIBUTION = {
         "#\n"
     ),
     "mine": (
-        "# Source: Sentinel-2 MSI — Multispectral Instrument, Level-2A\n"
+        "# Source: Sentinel-2 MSI (Multispectral Instrument), Level-2A\n"
         "# Provider: ESA Copernicus Open Access Hub (scihub.copernicus.eu)\n"
         "# Indices: NDVI (vegetation), NDWI (water body change)\n"
         "# Processed and distributed by InsightsAfrica (insightsafrica.org)\n"

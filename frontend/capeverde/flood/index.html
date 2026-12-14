@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FloodWatch — InsightsAfrica Cape Verde</title>
+  <title>FloodWatch | InsightsAfrica Cape Verde</title>
   <script>(function(){var t=localStorage.getItem('ia-theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -375,7 +378,7 @@
       <div class="sidebar-section" id="chart-section" style="display:none;">
         <div class="section-label">Year-on-Year Rainfall</div>
         <div id="chart-subtitle" style="font-size:0.68rem; color:#475569; margin-bottom:0.6rem;">
-          Cape Verde mean — hover an island
+          Cape Verde mean (hover an island)
         </div>
         <div style="position:relative; height:200px; width:100%;">
           <canvas id="rainfall-chart"></canvas>
@@ -456,10 +459,10 @@
       <div class="sidebar-section">
         <div class="section-label">About</div>
         <div class="info-box">
-          CHIRPS v2.0 (Climate Hazards Group, UC Santa Barbara) — monthly totals at ~5km resolution.
+          CHIRPS v2.0 (Climate Hazards Group, UC Santa Barbara): monthly totals at ~5km resolution.
           Cape Verde's flash flood risk is driven by intense, localised rain events funnelled through
           ribeiras (narrow volcanic gorges). Historically dry (~200–300mm/year), with the rainy season
-          concentrated in Aug–Oct. Anomaly vs the 1991–2020 WMO long-term mean per island.
+          concentrated in Aug to Oct. Anomaly vs the 1991–2020 WMO long-term mean per island.
         </div>
       </div>
 
@@ -471,11 +474,11 @@
             <input type="month" id="dl-from" value="2024-01" min="2024-01" max="2025-12">
             <label>To</label>
             <input type="month" id="dl-to" value="2025-12" min="2024-01" max="2025-12">
-          <a class="dl-btn" href="/api/capeverde/flood/archive/download/csv?level=islands" download>Full archive CSV (1981&ndash;present)</a>
+          <a class="dl-btn" href="/api/capeverde/flood/archive/download/csv?level=islands" download>Full archive CSV (1981 to present)</a>
           <a class="dl-btn" href="/docs" target="_blank" rel="noopener">API docs (JSON, full archive)</a>
           </div>
-          <button class="dl-btn" onclick="dlCsv('/api/capeverde/flood/download/csv?level=islands', 'insightsafrica_capeverde_flood_islands.csv')">CSV — Islands</button>
-          <a class="dl-btn" href="/api/capeverde/boundaries/islands" download="capeverde_islands.geojson">GeoJSON — Island boundaries</a>
+          <button class="dl-btn" onclick="dlCsv('/api/capeverde/flood/download/csv?level=islands', 'insightsafrica_capeverde_flood_islands.csv')">CSV: Islands</button>
+          <a class="dl-btn" href="/api/capeverde/boundaries/islands" download="capeverde_islands.geojson">GeoJSON: Island boundaries</a>
         </div>
       </div>
 
@@ -871,8 +874,8 @@
         ds.data = (chartByYear[chartYears[i]] || []).map(l => _chartDataFor(l, areaOpts));
       });
       document.getElementById('chart-subtitle').textContent = areaOpts
-        ? areaOpts.label + ' — move away to reset'
-        : 'Cape Verde mean — hover an island';
+        ? areaOpts.label + ' (move away to reset)'
+        : 'Cape Verde mean (hover an island)';
       rainfallChart.update('none');
     }
 

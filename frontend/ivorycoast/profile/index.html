@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Côte d'Ivoire Country Profile — InsightsAfrica</title>
+  <title>Côte d'Ivoire Country Profile | InsightsAfrica</title>
   <script>(function(){var t=localStorage.getItem('ia-theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
   <style>
@@ -257,7 +260,7 @@
 <!-- Hero -->
 <div class="hero">
   <div class="hero-pill">🇨🇮 Côte d'Ivoire · Intelligence Profile</div>
-  <h1 class="hero-title">Côte d'Ivoire — <span>Country Profile</span></h1>
+  <h1 class="hero-title">Côte d'Ivoire <span>Country Profile</span></h1>
   <p class="hero-summary loading" id="hero-summary">Loading intelligence summary…</p>
 </div>
 
@@ -374,14 +377,14 @@
   <div class="attribution">
     <strong>Sources:</strong>
     Environmental: CHIRPS v2.0 (UC Santa Barbara / USGS), MODIS MOD13Q1 v6.1 (NASA), Landsat 9 (NASA/USGS), Sentinel-2 (ESA Copernicus).
-    Human Development: World Bank Open Data API — UNICEF, WHO, UNESCO, national statistical offices.
+    Human Development: World Bank Open Data API (UNICEF, WHO, UNESCO, national statistical offices).
     Processed and presented by InsightsAfrica (insightsafrica.org).
   </div>
 
 </main>
 
 <footer>
-  <span class="footer-brand">InsightsAfrica — Côte d'Ivoire</span>
+  <span class="footer-brand">InsightsAfrica &middot; Côte d'Ivoire</span>
   <span class="footer-note">Satellite + World Bank data · All open source</span>
 </footer>
 
@@ -430,16 +433,16 @@ function buildRisk(flood, crop, heat, mine, human) {
   if (flood) {
     const peak = Math.round(flood.rainfall_mm?.mean ?? 0);
     if (peak > 180) { factors.push(`Peak monthly rainfall of ${peak}mm indicates elevated flood risk.`); score += 2; tags.push('flood'); }
-    else if (peak > 100) { factors.push(`Monthly rainfall peaks at ${peak}mm — moderate flood exposure.`); score += 1; tags.push('flood'); }
+    else if (peak > 100) { factors.push(`Monthly rainfall peaks at ${peak}mm, enough to rate flood exposure as moderate.`); score += 1; tags.push('flood'); }
   }
   if (crop) {
     const stress = Math.round(crop.stress_score?.severe_stress ?? 0);
-    if (stress > 20) { factors.push(`${stress}% of agricultural land under severe crop stress — food security risk.`); score += 2; tags.push('crop'); }
-    else if (stress > 10) { factors.push(`${stress}% severe crop stress recorded — monitor food production zones.`); score += 1; tags.push('crop'); }
+    if (stress > 20) { factors.push(`${stress}% of agricultural land is under severe crop stress, a potential food security concern.`); score += 2; tags.push('crop'); }
+    else if (stress > 10) { factors.push(`${stress}% of agricultural land shows severe crop stress. Food production zones are worth monitoring.`); score += 1; tags.push('crop'); }
   }
   if (heat) {
     const uhi = heat.stats?.uhi_intensity_c ?? 0;
-    if (uhi > 4) { factors.push(`Urban heat island intensity of +${uhi.toFixed(1)}°C in ${CFG.mainCity.charAt(0).toUpperCase()+CFG.mainCity.slice(1)} — heat stress for urban populations.`); score += 2; tags.push('heat'); }
+    if (uhi > 4) { factors.push(`Urban heat island intensity of +${uhi.toFixed(1)}°C in ${CFG.mainCity.charAt(0).toUpperCase()+CFG.mainCity.slice(1)} (surface temperature compared with the rural fringe).`); score += 2; tags.push('heat'); }
     else if (uhi > 2) { factors.push(`UHI intensity of +${uhi.toFixed(1)}°C detected in the main city.`); score += 1; tags.push('heat'); }
   }
   if (mine) {
@@ -451,14 +454,14 @@ function buildRisk(flood, crop, heat, mine, human) {
     const water     = human.indicators?.clean_water?.current?.value;
     if (childMort > 80)  { factors.push(`Child mortality of ${childMort}/1,000 live births is critically high.`); score += 3; tags.push('human'); }
     else if (childMort > 40) { factors.push(`Child mortality at ${childMort}/1,000 remains above the sub-Saharan median.`); score += 1; tags.push('human'); }
-    if (poverty > 30)  { factors.push(`${poverty}% of the population lives below $2.15/day — structural poverty limits resilience.`); score += 2; }
+    if (poverty > 30)  { factors.push(`${poverty}% of the population lives below $2.15/day. Structural poverty limits resilience.`); score += 2; }
     if (water < 70)    { factors.push(`Only ${water}% have access to clean water, compounding flood and health risks.`); score += 2; }
   }
 
   let level, heading;
-  if      (score >= 7) { level = 'high';   heading = 'High compound risk — multiple converging stressors identified.'; }
-  else if (score >= 4) { level = 'medium'; heading = 'Moderate risk profile — targeted monitoring recommended.'; }
-  else if (score >= 1) { level = 'low';    heading = 'Low-to-moderate risk — conditions broadly stable.'; }
+  if      (score >= 7) { level = 'high';   heading = 'High compound risk: multiple converging stressors identified.'; }
+  else if (score >= 4) { level = 'medium'; heading = 'Moderate risk profile. Targeted monitoring recommended.'; }
+  else if (score >= 1) { level = 'low';    heading = 'Low-to-moderate risk. Conditions broadly stable.'; }
   else                 { level = 'low';    heading = 'Insufficient data to compute a full risk assessment.'; }
 
   return { level, heading, factors, tags };
@@ -481,7 +484,9 @@ function renderHero(flood, human) {
   const peak = flood ? `${Math.round(flood.rainfall_mm?.mean ?? 0)}mm peak monthly rainfall` : 'flood data available';
   const le   = human?.indicators?.life_expectancy?.current;
   const leStr = le ? `a life expectancy of ${le.value} years (${le.year})` : '';
-  el.textContent = `Cross-satellite and socioeconomic intelligence for Côte d'Ivoire — ${peak} recorded, ${leStr ? leStr + ', and ' : ''}drawing on CHIRPS, MODIS, Landsat, Sentinel-2, and World Bank data streams.`;
+  const figures = [flood ? peak : '', leStr].filter(Boolean);
+  el.textContent = `Cross-satellite and socioeconomic intelligence for Côte d'Ivoire, drawing on CHIRPS, MODIS, Landsat, Sentinel-2 and World Bank data.`
+    + (figures.length ? ` Headline figures: ${figures.join(' and ')}.` : '');
 }
 
 /* ── Radar chart ── */
